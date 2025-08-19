@@ -25,7 +25,11 @@
 
 #include "rs485.h"
 
-HardwareSerialBusIO rs485BusIO(&RS485_SERIAL);
+#ifndef RS485_SERIAL
+  #error "RS485_SERIAL is not defined. Please define it in Configuration.h."
+#endif
+
+HardwareSerialBusIO rs485BusIO(&Serial1 /*RS485_SERIAL*/);
 RS485Bus<RS485_BUS_BUFFER_SIZE> rs485Bus(rs485BusIO, RS485_RX_ENABLE_PIN, RS485_TX_ENABLE_PIN);
 
 PhotonProtocol rs485Protocol;
