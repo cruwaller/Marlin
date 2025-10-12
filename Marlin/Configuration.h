@@ -264,6 +264,22 @@
 #define K_MAX_ENDSTOP_INVERTING true // Set to true to invert the logic of the endstop.
 #define Z_MIN_PROBE_ENDSTOP_INVERTING true // Set to true to invert the logic of the probe.
 
+
+#define PROBE_MANUALLY 1
+//#define NOZZLE_AS_PROBE 1
+#define NOZZLE_TO_PROBE_OFFSET { 0, 0, 0, 0, 0 }
+#define Z_CLEARANCE_DEPLOY_PROBE   0 // (mm) Z Clearance for Deploy/Stow
+// Feedrate for the first approach when double-probing (MULTIPLE_PROBING == 2)
+#define Z_PROBE_FEEDRATE_FAST  (4*60) // (mm/min)
+// Feedrate for the "accurate" probe of each point
+#define Z_PROBE_FEEDRATE_SLOW (Z_PROBE_FEEDRATE_FAST / 2) // (mm/min)
+#define MULTIPLE_PROBING 2
+
+#define Z_PROBE_ERROR_TOLERANCE     3 // (mm) Tolerance for early trigger (<= -probe.offset.z + ZPET)
+//#define Z_AFTER_PROBING           5 // (mm) Z position after probing is done
+#define Z_PROBE_LOW_POINT          -30 // (mm) Farthest distance below the trigger-point to go before stopping
+#define Z_CLEARANCE_MULTI_PROBE     5 // (mm) Additional Z clearance between multiple-probe cycles
+
 /**
  * Stepper Drivers
  *
@@ -363,9 +379,12 @@
  * Override with M201
  *                                      X, Y, Z [, I [, J [, K]]], E0 [, E1[, E2...]]
  */
-#define MY_ACCELERATION 3500
+#define MY_ACCELERATION 2500
 //#define DEFAULT_MAX_ACCELERATION      { 4500, 4500, 3000, 5000, 5000 }
-#define DEFAULT_MAX_ACCELERATION      { 6000, 6000, 3000, 5000, 5000 }
+//#define DEFAULT_MAX_ACCELERATION      { 6000, 6000, 3000, 5000, 5000 }
+#define DEFAULT_MAX_ACCELERATION      { 4000, 4000, 2000, 3000, 3000 }
+// Opulo:
+//#define DEFAULT_MAX_ACCELERATION      { 2000, 2000, 2000, 3000, 3000, 3000 }
 
 /**
  * Default Acceleration (change/s) change = mm/s

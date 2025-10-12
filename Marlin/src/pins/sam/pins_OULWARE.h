@@ -20,11 +20,12 @@
 // Limit Switches
 //
 #define X_MIN_PIN                             54
-#define X_MAX_PIN                             55
+//#define X_MAX_PIN                             55 // PROBE
 #define Y_MIN_PIN                             56
 //#define Y_MAX_PIN                             57 // NEOPIXEL2_PIN
 //#define Z_MIN_PIN                             58
 #define Z_MAX_PIN                             58 // 59 = NEOPIXEL_PIN
+#define Z_MIN_PROBE_PIN                       55
 
 //
 // Steppers
@@ -113,3 +114,9 @@
 
 // Not used but has to be defined
 #define SDSS 4
+
+//
+// I2C - No need to define pins, just to remind that they are used
+//
+//#define I2C_SDA_PIN                         20
+//#define I2C_SCL_PIN                         21
